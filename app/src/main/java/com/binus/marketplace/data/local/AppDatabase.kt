@@ -77,26 +77,26 @@ abstract class AppDatabase : RoomDatabase() {
         val p2 = productDao().insert(
             ProductEntity(
                 sellerId = sitiId,
-                itemName = "Jaket Almamater BINUS Ukuran L",
-                price = 175000,
-                description = "Dipakai hanya beberapa kali saat acara kampus. Bahan masih rapi dan bersih tanpa noda. COD area BINUS Kemanggisan.",
+                itemName = "Tas Ransel Laptop 15.6 Inch",
+                price = 185000,
+                description = "Dipakai 1 semester, muat laptop 15.6 inch dan charger. Resleting aman, bahan anti cipratan. COD area BINUS Kemanggisan.",
                 isSold = false,
                 createdAt = "2026-12-18T08:30:00",
             ),
         ).toInt()
-        productImageDao().insertAll(listOf(ProductImageEntity(productId = p2, imageData = "drawable://img_sample_jacket", sortOrder = 1)))
+        productImageDao().insertAll(listOf(ProductImageEntity(productId = p2, imageData = "drawable://img_sample_backpack", sortOrder = 1)))
 
         val p3 = productDao().insert(
             ProductEntity(
                 sellerId = sitiId,
-                itemName = "Buku Introduction to Algorithms (CLRS)",
-                price = 140000,
-                description = "Edisi bahasa Inggris, halaman bersih tanpa coretan stabilo. Sangat membantu untuk Algorithm Design and Analysis.",
+                itemName = "Mouse Wireless Ergonomis Bluetooth",
+                price = 165000,
+                description = "Dual mode Bluetooth dan USB receiver, klik senyap, baterai awet. Kondisi mulus lengkap dengan dongle. COD area BINUS.",
                 isSold = false,
                 createdAt = "2026-12-17T16:20:00",
             ),
         ).toInt()
-        productImageDao().insertAll(listOf(ProductImageEntity(productId = p3, imageData = "drawable://img_sample_book", sortOrder = 1)))
+        productImageDao().insertAll(listOf(ProductImageEntity(productId = p3, imageData = "drawable://img_sample_mouse", sortOrder = 1)))
 
         val p4 = productDao().insert(
             ProductEntity(
@@ -156,7 +156,7 @@ abstract class AppDatabase : RoomDatabase() {
             CommentEntity(
                 productId = p2,
                 userId = budiId,
-                content = "Boleh nego tipis ke 150rb kak?",
+                content = "Boleh nego tipis ke 165rb kak?",
                 createdAt = "2026-12-18T10:45:00",
             ),
         )
@@ -165,7 +165,7 @@ abstract class AppDatabase : RoomDatabase() {
                 userId = sitiId,
                 actorId = budiId,
                 productId = p2,
-                message = "Boleh nego tipis ke 150rb kak?",
+                message = "Boleh nego tipis ke 165rb kak?",
                 isRead = false,
                 createdAt = "2026-12-18T10:45:00",
             ),

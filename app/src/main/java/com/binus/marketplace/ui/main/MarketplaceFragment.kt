@@ -235,7 +235,7 @@ class MarketplaceFragment : Fragment() {
             binding.featuredSection.visibility = View.GONE
             return
         }
-        val featured = rawItems.firstOrNull { it.itemName.contains("Almamater", ignoreCase = true) }
+        val featured = rawItems.firstOrNull { it.itemName.contains("Tas Ransel", ignoreCase = true) }
             ?: rawItems.first()
         heroProductId = featured.productId
         binding.tvHeroPrice.text = FormatUtils.formatRupiah(featured.price)

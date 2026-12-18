@@ -16,8 +16,8 @@ import java.util.Locale
 object FormatUtils {
     private val sampleDrawables = mapOf(
         "drawable://img_sample_calculator" to R.drawable.img_sample_calculator,
-        "drawable://img_sample_jacket" to R.drawable.img_sample_jacket,
-        "drawable://img_sample_book" to R.drawable.img_sample_book,
+        "drawable://img_sample_backpack" to R.drawable.img_sample_backpack,
+        "drawable://img_sample_mouse" to R.drawable.img_sample_mouse,
         "drawable://img_sample_keyboard" to R.drawable.img_sample_keyboard,
         "drawable://img_sample_headset" to R.drawable.img_sample_headset,
         "drawable://img_sample_stand" to R.drawable.img_sample_stand,
