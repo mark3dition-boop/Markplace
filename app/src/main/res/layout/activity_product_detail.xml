@@ -1,342 +1,594 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F3F4F6">
+    android:background="@color/bg_sheet_warm">
 
-    <!-- Top Bar -->
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:background="#FFFFFF"
-        android:paddingHorizontal="12dp"
-        android:elevation="2dp">
-
-        <ImageButton
-            android:id="@+id/btnBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_revert"
-            android:contentDescription="Kembali"
-            app:tint="#1F2937" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:text="Detail Produk"
-            android:textColor="#1F2937"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvSoldBadge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="SOLD"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
-            android:background="#DC2626"
-            android:visibility="gone" />
-    </LinearLayout>
-
-    <!-- Scrollable Content -->
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:overScrollMode="always">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="120dp">
 
-            <!-- Galeri Gambar -->
+            <!-- Reference 2 Edge-to-Edge Full-Bleed Top Image -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="280dp"
-                android:background="#E5E7EB">
+                android:layout_height="404dp"
+                android:background="@color/bg_page">
 
-                <androidx.viewpager2.widget.ViewPager2
-                    android:id="@+id/vpProductImages"
+                <eightbitlab.com.blurview.BlurTarget
+                    android:id="@+id/detailBlurTarget"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
+                    android:layout_height="match_parent">
 
-                <TextView
-                    android:id="@+id/tvImageCounter"
+                    <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/vpImages"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+                </eightbitlab.com.blurview.BlurTarget>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="96dp"
+                    android:layout_gravity="top"
+                    android:background="@drawable/bg_status_top_veil" />
+
+                <LinearLayout
+                    android:id="@+id/detailTopBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="14dp">
+
+                    <eightbitlab.com.blurview.BlurView
+                        android:id="@+id/glassBackBlur"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_circle_frost_light"
+                        android:elevation="2dp"
+                        app:blurOverlayColor="#66FFFFFF">
+
+                        <ImageButton
+                            android:id="@+id/btnBack"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@android:color/transparent"
+                            android:contentDescription="Back"
+                            android:src="@drawable/ic_back" />
+                    </eightbitlab.com.blurview.BlurView>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/tvSoldBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_sold_badge"
+                        android:fontFamily="@font/plus_jakarta_semibold"
+                        android:paddingHorizontal="11dp"
+                        android:paddingVertical="5dp"
+                        android:text="SOLD"
+                        android:textColor="@color/white"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                    <eightbitlab.com.blurview.BlurView
+                        android:id="@+id/glassShareBlur"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_circle_frost_light"
+                        android:elevation="2dp"
+                        app:blurOverlayColor="#66FFFFFF">
+
+                        <ImageButton
+                            android:id="@+id/btnShare"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@android:color/transparent"
+                            android:contentDescription="Share"
+                            android:src="@drawable/ic_share" />
+                    </eightbitlab.com.blurview.BlurView>
+
+                    <eightbitlab.com.blurview.BlurView
+                        android:id="@+id/glassQuickContactBlur"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_circle_frost_light"
+                        android:elevation="2dp"
+                        app:blurOverlayColor="#66FFFFFF">
+
+                        <ImageButton
+                            android:id="@+id/btnQuickContact"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@android:color/transparent"
+                            android:contentDescription="Contact Seller"
+                            android:src="@drawable/ic_phone"
+                            app:tint="@color/text_primary" />
+                    </eightbitlab.com.blurview.BlurView>
+                </LinearLayout>
+
+                <eightbitlab.com.blurview.BlurView
+                    android:id="@+id/glassCounterBlur"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|end"
-                    android:layout_margin="12dp"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
-                    android:text="1 / 3"
-                    android:textColor="#FFFFFF"
-                    android:textSize="12sp"
-                    android:background="#801F2937" />
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="46dp"
+                    android:background="@drawable/bg_glass_pill"
+                    android:elevation="2dp"
+                    app:blurOverlayColor="#66FFFFFF">
+
+                    <TextView
+                        android:id="@+id/tvImageCounter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plus_jakarta_semibold"
+                        android:paddingHorizontal="11dp"
+                        android:paddingVertical="4dp"
+                        android:text="1 / 1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp" />
+                </eightbitlab.com.blurview.BlurView>
             </FrameLayout>
 
-            <!-- Info Utama Produk -->
+            <!-- Reference 2 Curved Warm-Stone Sheet -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="-34dp"
+                android:background="@drawable/bg_detail_sheet_top"
                 android:orientation="vertical"
-                android:background="#FFFFFF"
-                android:padding="16dp">
+                android:paddingHorizontal="22dp"
+                android:paddingTop="12dp">
 
-                <TextView
-                    android:id="@+id/tvProductPrice"
+                <View
+                    android:layout_width="34dp"
+                    android:layout_height="3.5dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/bg_sheet_handle" />
+
+                <!-- Reference 2 Centered Thumbnail Preview Strip -->
+                <LinearLayout
+                    android:id="@+id/thumbStripContainer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Rp 150.000"
-                    android:textColor="#F97316"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:orientation="horizontal" />
 
                 <TextView
-                    android:id="@+id/tvProductName"
+                    android:id="@+id/tvEyebrowMeta"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Kalkulator Ilmiah Casio fx-991EX"
-                    android:textColor="#1F2937"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:layout_marginTop="18dp"
+                    android:fontFamily="@font/plus_jakarta_regular"
+                    android:text="BINUS Campus Listing"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
+
+                <!-- Title + Price Split Row (Reference 2 Screen 3) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:gravity="top"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/plus_jakarta_semibold"
+                        android:letterSpacing="-0.025"
+                        android:lineSpacingExtra="2dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="21sp" />
+
+                    <TextView
+                        android:id="@+id/tvPrice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/plus_jakarta_semibold"
+                        android:letterSpacing="-0.02"
+                        android:textColor="@color/text_primary"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+                <!-- Borderless Reference 2 Spec Pills -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvStatusPill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_spec_pill_active"
+                        android:elevation="2dp"
+                        android:fontFamily="@font/plus_jakarta_semibold"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp"
+                        android:text="Available"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvCreatedAt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_spec_pill_muted"
+                        android:fontFamily="@font/plus_jakarta_medium"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvSellerTag"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_spec_pill_muted"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/plus_jakarta_medium"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingHorizontal="16dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/tvProductDate"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvDescription"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Diposting 18 Des 2026"
-                    android:textColor="#9CA3AF"
-                    android:textSize="12sp" />
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/plus_jakarta_regular"
+                    android:lineSpacingExtra="5dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <!-- Owner Actions Row -->
+                <LinearLayout
+                    android:id="@+id/ownerActionsRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEdit"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:paddingHorizontal="8dp"
+                        android:text="Edit"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/bg_card"
+                        app:cornerRadius="20dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMarkSold"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:layout_weight="1.25"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:paddingHorizontal="8dp"
+                        android:text="Mark Sold"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/btn_primary"
+                        app:cornerRadius="20dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDelete"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:paddingHorizontal="8dp"
+                        android:text="Delete"
+                        android:textAllCaps="false"
+                        android:textColor="@color/danger"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/danger_bg"
+                        app:cornerRadius="20dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/sellerSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="20dp"
+                        android:background="@color/ios_separator" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plus_jakarta_semibold"
+                        android:letterSpacing="-0.015"
+                        android:text="Seller"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_ios_comment_bubble"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            app:cardBackgroundColor="@color/btn_primary"
+                            app:cardCornerRadius="23dp"
+                            app:cardElevation="0dp"
+                            app:strokeWidth="0dp">
+
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <TextView
+                                    android:id="@+id/tvSellerAvatar"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:fontFamily="@font/plus_jakarta_semibold"
+                                    android:gravity="center"
+                                    android:textColor="@color/white"
+                                    android:textSize="16sp" />
+
+                                <ImageView
+                                    android:id="@+id/ivSellerAvatar"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:contentDescription="Seller Profile Photo"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvSellerName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/plus_jakarta_semibold"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/tvSellerLastActive"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:fontFamily="@font/plus_jakarta_medium"
+                                android:textColor="@color/brand_primary"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvSellerPhone"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/plus_jakarta_regular"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvSellerAddress"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/plus_jakarta_regular"
+                                android:textColor="@color/text_muted"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/btnCallSeller"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_spec_pill_muted"
+                            android:contentDescription="Contact Seller"
+                            android:src="@drawable/ic_phone"
+                            app:tint="@color/brand_primary" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginVertical="12dp"
-                    android:background="#D1D5DB" />
+                    android:layout_marginVertical="20dp"
+                    android:background="@color/ios_separator" />
 
                 <TextView
+                    android:id="@+id/tvCommentHeading"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Deskripsi"
-                    android:textColor="#1F2937"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:fontFamily="@font/plus_jakarta_semibold"
+                    android:letterSpacing="-0.015"
+                    android:text="Questions &amp; Comments"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/etComment"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_ios_comment_bubble"
+                        android:fontFamily="@font/plus_jakarta_regular"
+                        android:hint="Ask the seller a question..."
+                        android:maxLength="500"
+                        android:minHeight="44dp"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="10dp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="14sp" />
+
+                    <ImageButton
+                        android:id="@+id/btnSendComment"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_dark_circle"
+                        android:contentDescription="Send Comment"
+                        android:src="@drawable/ic_send"
+                        app:tint="@color/white" />
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/tvProductDescription"
+                    android:id="@+id/tvCharCounter"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Kondisi mulus 95%, lengkap dengan tutup dan manual. Siap COD area BINUS Anggrek/Syahdan."
-                    android:textColor="#4B5563"
-                    android:textSize="14sp"
-                    android:lineSpacingExtra="2dp" />
-            </LinearLayout>
-
-            <!-- MODE PEMBELI: Kartu Info Penjual -->
-            <LinearLayout
-                android:id="@+id/layoutBuyerSection"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:background="#FFFFFF"
-                android:padding="16dp"
-                android:layout_marginTop="8dp">
-
-                <ImageView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:src="@android:drawable/ic_menu_myplaces"
-                    android:background="#FFEDD5"
-                    android:padding="8dp"
-                    app:tint="#EA580C"
-                    android:contentDescription="Avatar Penjual" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="12dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvSellerName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Budi Santoso (@budi_binus)"
-                        android:textColor="#1F2937"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSellerLastActive"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Aktif 10 menit lalu"
-                        android:textColor="#4B5563"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- MODE PENJUAL: Tombol Aksi Pemilik -->
-            <LinearLayout
-                android:id="@+id/layoutSellerActions"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="#FFFFFF"
-                android:padding="16dp"
-                android:layout_marginTop="8dp"
-                android:visibility="gone">
+                    android:layout_marginEnd="54dp"
+                    android:fontFamily="@font/plus_jakarta_regular"
+                    android:gravity="end"
+                    android:text="0 / 500"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Kelola Listing Anda"
-                    android:textColor="#1F2937"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="10dp" />
-
-                <LinearLayout
+                    android:id="@+id/tvNoComments"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnEditProduct"
-                        android:layout_width="0dp"
-                        android:layout_height="44dp"
-                        android:layout_weight="1"
-                        android:layout_marginEnd="6dp"
-                        android:text="Edit"
-                        android:textAllCaps="false"
-                        app:backgroundTint="#F97316" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnMarkAsSold"
-                        android:layout_width="0dp"
-                        android:layout_height="44dp"
-                        android:layout_weight="1"
-                        android:layout_marginHorizontal="6dp"
-                        android:text="Mark Sold"
-                        android:textAllCaps="false"
-                        app:backgroundTint="#16A34A" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnDeleteProduct"
-                        android:layout_width="0dp"
-                        android:layout_height="44dp"
-                        android:layout_weight="1"
-                        android:layout_marginStart="6dp"
-                        android:text="Delete"
-                        android:textAllCaps="false"
-                        app:backgroundTint="#DC2626" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Bagian Komentar -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="#F3F4F6"
-                android:padding="16dp"
-                android:layout_marginTop="8dp">
-
-                <TextView
-                    android:id="@+id/tvCommentHeader"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Komentar (2)"
-                    android:textColor="#1F2937"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="10dp" />
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/plus_jakarta_regular"
+                    android:gravity="center"
+                    android:text="Belum ada komentar. Jadilah yang pertama bertanya!"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvComments"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
                     android:nestedScrollingEnabled="false" />
-
-                <TextView
-                    android:id="@+id/tvEmptyComments"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Belum ada komentar. Jadilah yang pertama bertanya!"
-                    android:textColor="#9CA3AF"
-                    android:textSize="13sp"
-                    android:gravity="center"
-                    android:padding="16dp"
-                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+    </ScrollView>
 
-    <!-- Input Komentar (Sticky Bottom, maks. 500 karakter) -->
-    <LinearLayout
+    <View
         android:layout_width="match_parent"
+        android:layout_height="108dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_scroll_fade_bottom"
+        android:clickable="false"
+        android:focusable="false" />
+
+    <!-- Exact Reference 2 Screen 3 Floating White Capsule with Wide Matte Black Left Pill -->
+    <FrameLayout
+        android:id="@+id/floatingCtaWrapper"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="#FFFFFF"
-        android:padding="12dp"
-        android:elevation="6dp">
+        android:layout_gravity="bottom|center_horizontal"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingBottom="18dp">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <EditText
-                android:id="@+id/etCommentInput"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="Tulis komentar atau pertanyaan..."
-                android:maxLength="500"
-                android:maxLines="3"
-                android:background="#F3F4F6"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="10dp"
-                android:textColor="#1F2937"
-                android:textColorHint="#9CA3AF"
-                android:textSize="14sp" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSendComment"
-                android:layout_width="wrap_content"
-                android:layout_height="44dp"
-                android:layout_marginStart="8dp"
-                android:text="Kirim"
-                android:textAllCaps="false"
-                app:backgroundTint="#EA580C" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvCharCounter"
+            android:id="@+id/floatingContactPill"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:layout_marginTop="4dp"
-            android:text="0/500"
-            android:textColor="#9CA3AF"
-            android:textSize="11sp" />
-    </LinearLayout>
-</LinearLayout>
+            android:layout_height="56dp"
+            android:background="@drawable/bg_floating_cta_capsule"
+            android:clickable="true"
+            android:elevation="8dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="5dp">
+
+            <FrameLayout
+                android:id="@+id/floatingCtaIconBg"
+                android:layout_width="62dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_dark_pill_icon">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Contact"
+                    android:src="@drawable/ic_phone"
+                    app:tint="@color/white" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvFloatingCtaLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_semibold"
+                android:paddingStart="18dp"
+                android:paddingEnd="24dp"
+                android:text="Contact Seller"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

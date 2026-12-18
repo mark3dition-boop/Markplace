@@ -1,3 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Markplace</string>
+    <string name="app_name">Binus Marketplace</string>
+    <string name="brand_short">BM</string>
+    <string name="nav_marketplace">Marketplace</string>
+    <string name="nav_my_listings">My Listings</string>
+    <string name="nav_notifications">Inbox</string>
+    <string name="nav_profile">Profile</string>
 </resources>
