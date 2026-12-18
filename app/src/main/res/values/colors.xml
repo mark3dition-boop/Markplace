@@ -1,19 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Orange -->
-    <color name="primary_orange">#F97316</color>
-    <color name="primary_orange_dark">#EA580C</color>
-    <color name="primary_orange_light">#FFEDD5</color>
+    <!-- Reference 2 Warm Stone, Pure White, Matte Black, and Terracotta Orange -->
+    <color name="bg_page">#EFEFEE</color>
+    <color name="bg_sheet_warm">#F5F5F4</color>
+    <color name="bg_pure_white">#FFFFFF</color>
+    <color name="navbar_bg">#F7FFFFFF</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="ios_fill">#E6E6E5</color>
+    <color name="ios_fill_secondary">#EBEBEA</color>
+    <color name="ios_separator">#E5E5E3</color>
+    <color name="ios_tab_border">#D9D9D7</color>
 
-    <!-- Neutral Gray -->
-    <color name="bg_gray">#F3F4F6</color>
-    <color name="surface_white">#FFFFFF</color>
-    <color name="border_gray">#D1D5DB</color>
-    <color name="text_dark">#1F2937</color>
-    <color name="text_gray">#4B5563</color>
-    <color name="text_muted">#9CA3AF</color>
+    <color name="logo_bg">#E85A2A</color>
+    <color name="brand_primary">#E85A2A</color>
+    <color name="brand_primary_dark">#C9461B</color>
+    <color name="heading_primary">#111111</color>
+    <color name="btn_primary">#111111</color>
+    <color name="btn_primary_dark">#000000</color>
+    <color name="btn_outline_border">#E5E5E3</color>
+    <color name="btn_outline_text">#111111</color>
+    <color name="soft_brand_tint">#FDF2EE</color>
+    <color name="soft_brand_pill">#FDE4DA</color>
 
-    <!-- Status Colors -->
-    <color name="danger_red">#DC2626</color>
-    <color name="success_green">#16A34A</color>
+    <!-- Editorial Neutral Label Hierarchy -->
+    <color name="text_primary">#111111</color>
+    <color name="text_secondary">#57575A</color>
+    <color name="text_muted">#8E8E92</color>
+    <color name="input_border">#DCDCD9</color>
+    <color name="divider">#E7E7E5</color>
+
+    <!-- Semantic Colors -->
+    <color name="danger">#E53935</color>
+    <color name="danger_bg">#FDECEC</color>
+    <color name="success">#2E9E4B</color>
+    <color name="success_dark">#227A39</color>
+    <color name="success_bg">#EAF7EE</color>
+    <color name="ios_blue">#007AFF</color>
+    <color name="white">#FFFFFF</color>
 </resources>
