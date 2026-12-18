@@ -1,5 +1,7 @@
 package com.example.markplace;
 
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -45,7 +47,17 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         holder.tvTitle.setText(product.getItemName());
         holder.tvPrice.setText(formatIDR(product.getPrice()));
         holder.tvSoldBadge.setVisibility(product.isSold() ? View.VISIBLE : View.GONE);
-        holder.itemView.setOnClickListener(v -> listener.onItemClick(product));
+
+        holder.itemView.setOnClickListener(v -> {
+            Context context = v.getContext();
+            Intent intent = new Intent(context, ProductDetailActivity.class);
+            intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT_ID, product.getProductId());
+            intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT_NAME, product.getItemName());
+            intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT_PRICE, (double) product.getPrice());
+            intent.putExtra(ProductDetailActivity.EXTRA_SELLER_USERNAME, product.getSellerUsername());
+            intent.putExtra(ProductDetailActivity.EXTRA_IS_SOLD, product.isSold());
+            context.startActivity(intent);
+        });
     }
 
     @Override
@@ -58,10 +70,10 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         return "IDR " + nf.format(amount);
     }
 
-    static class ViewHolder extends RecyclerView.ViewHolder {
+    public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle, tvPrice, tvSoldBadge;
 
-        ViewHolder(@NonNull View itemView) {
+        public ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvProductTitle);
             tvPrice = itemView.findViewById(R.id.tvProductPrice);
