@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Orange -->
+    <color name="primary_orange">#F97316</color>
+    <color name="primary_orange_dark">#EA580C</color>
+    <color name="primary_orange_light">#FFEDD5</color>
+
+    <!-- Neutral Gray -->
+    <color name="bg_gray">#F3F4F6</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="border_gray">#D1D5DB</color>
+    <color name="text_dark">#1F2937</color>
+    <color name="text_gray">#4B5563</color>
+    <color name="text_muted">#9CA3AF</color>
+
+    <!-- Status Colors -->
+    <color name="danger_red">#DC2626</color>
+    <color name="success_green">#16A34A</color>
+</resources>
